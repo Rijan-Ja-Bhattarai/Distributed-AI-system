@@ -1,0 +1,41 @@
+[project]
+name = "multiplayer-ai-v2"
+version = "0.2.0"
+description = "A private conversational AI hub with independent Discord assistants"
+readme = "README.md"
+authors = [
+    { name = "Rijan Bhattarai", email = "rijanbhattarai2006@gmail.com" }
+]
+requires-python = ">=3.14"
+license = "AGPL-3.0-only"
+dependencies = [
+    "discord-py>=2.7.1",
+    "pyyaml>=6.0.3,<7",
+    "python-dotenv>=1.2,<2",
+    "aiohttp>=3.13,<4",
+    "pyjwt[crypto]>=2.10,<3",
+]
+
+[dependency-groups]
+dev = ["pytest>=9,<10", "pytest-asyncio>=1.3,<2", "ruff>=0.14"]
+
+[project.scripts]
+multiplayer-ai-v2 = "multiplayer_ai_v2:main"
+agent-hub = "multiplayer_ai_v2:main"
+ai-hub = "multiplayer_ai_v2:main"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[build-system]
+requires = ["uv_build>=0.12.13,<0.13.0"]
+build-backend = "uv_build"

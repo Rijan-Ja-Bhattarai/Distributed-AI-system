@@ -1,0 +1,35 @@
+database: ./data/ai-hub.sqlite3
+credentials_dir: ./data/auth
+request_timeout_seconds: 120
+max_history_turns: 20
+max_context_bytes: 20000000
+
+providers:
+  openai:
+    kind: openai
+    account: personal
+
+discord:
+  # Fill all three lists with numeric Discord IDs. Empty means deny everyone.
+  allowed_users: [1548200117117526040]
+  allowed_guilds: [1580951339867840796]
+  allowed_channels: [1578488033873760398]
+  create_threads: false
+  max_attachment_bytes: 10000000
+  max_attachments: 6
+  stream_interval_seconds: 1.0
+
+assistants:
+  - id: chatgpt
+    name: ChatGPT Assistant
+    token_env: PROGRAMMER_DISCORD_TOKEN
+    provider: openai
+    # Run `ai-hub models openai` and set an eligible model slug for predictable latency.
+    # Omitted/null uses the first eligible model in the account's catalog.
+    model: null
+    # Optional: none/minimal/low/medium/high/xhigh, only where the selected model supports it.
+    reasoning_effort: null
+    system_prompt: |
+      You are my conversational assistant. Help with programming questions,
+      explain concepts, discuss images and documents, and answer general questions.
+      Be concise by default. Provide code examples when helpful.
